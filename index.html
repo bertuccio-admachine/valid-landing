@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valid — Paid Ads, Fully Handled</title>
+  <meta name="description" content="From attribution to ad delivery, Valid takes paid ads completely off your plate. Built by engineers, run by marketers.">
+  <meta property="og:image" content="https://valid.co/og-image.png">
+  <meta property="og:title" content="Valid — Paid Ads, Fully Handled">
+  <meta property="og:description" content="From attribution to ad delivery, Valid takes paid ads completely off your plate. Built by engineers, run by marketers.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* Reset & Base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #0a0a0f;
+  color: #e2e8f0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: #818cf8; text-decoration: none; transition: opacity 0.2s; }
+a:hover { opacity: 0.8; }
+img { max-width: 100%; height: auto; }
+
+/* Container */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* Section */
+.section { padding: 96px 0; }
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-title { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+.section-subtitle { font-size: 1.125rem; color: #94a3b8; max-width: 600px; margin: 0 auto; }
+
+/* Animations */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Hero */
+.hero { padding: 120px 0 96px; text-align: center; position: relative; }
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, #6366f122 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 100px;
+  background: #6366f115; border: 1px solid #6366f130;
+  color: #818cf8; font-size: 0.875rem; font-weight: 500;
+  margin-bottom: 32px;
+}
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800;
+  letter-spacing: -0.03em; line-height: 1.1;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-size: 1.25rem; color: #94a3b8;
+  max-width: 640px; margin: 0 auto 40px;
+  line-height: 1.7;
+}
+.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.hero-image { margin-top: 64px; border-radius: 16px; border: 1px solid #334155; box-shadow: 0 32px 64px rgba(0,0,0,0.3); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 12px;
+  font-size: 1rem; font-weight: 600;
+  cursor: pointer; border: none;
+  transition: all 0.2s ease;
+}
+.btn-primary {
+  background: #6366f1; color: #fff;
+  box-shadow: 0 0 20px #6366f140;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px #6366f160; opacity: 1; }
+.btn-secondary {
+  background: transparent; color: #e2e8f0;
+  border: 1px solid #334155;
+}
+.btn-secondary:hover { background: #1e293b; border-color: #94a3b8; opacity: 1; }
+
+/* Logos */
+.logos { padding: 48px 0; border-top: 1px solid #334155; border-bottom: 1px solid #334155; }
+.logos-title { text-align: center; font-size: 0.875rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 32px; }
+.logos-grid { display: flex; justify-content: center; align-items: center; gap: 48px; flex-wrap: wrap; }
+.logos-grid span { font-size: 1.125rem; font-weight: 600; color: #94a3b8; opacity: 0.6; transition: opacity 0.2s; }
+.logos-grid span:hover { opacity: 1; }
+
+/* Features */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.feature-card {
+  padding: 32px;
+  border-radius: 16px;
+  background: #1e293b80;
+  border: 1px solid #334155;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #6366f150;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+}
+.feature-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.feature-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+.feature-desc { color: #94a3b8; line-height: 1.7; }
+
+/* Testimonials */
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.testimonial-card {
+  padding: 32px;
+  border-radius: 16px;
+  background: #1e293b80;
+  border: 1px solid #334155;
+  backdrop-filter: blur(12px);
+}
+.testimonial-quote { font-size: 1.125rem; line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.testimonial-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #6366f130; }
+.testimonial-name { font-weight: 600; }
+.testimonial-role { font-size: 0.875rem; color: #94a3b8; }
+
+/* Pricing */
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
+.pricing-card {
+  padding: 40px 32px;
+  border-radius: 16px;
+  background: #1e293b80;
+  border: 1px solid #334155;
+  backdrop-filter: blur(12px);
+  display: flex; flex-direction: column;
+  transition: all 0.3s ease;
+}
+.pricing-card:hover { transform: translateY(-4px); }
+.pricing-card.highlighted {
+  border-color: #6366f1;
+  box-shadow: 0 0 40px #6366f120;
+  position: relative;
+}
+.pricing-card.highlighted::before {
+  content: 'Popular';
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  padding: 4px 16px; border-radius: 100px;
+  background: #6366f1; color: #fff;
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+}
+.pricing-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+.pricing-price { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; }
+.pricing-period { font-size: 1rem; color: #94a3b8; font-weight: 400; }
+.pricing-desc { color: #94a3b8; margin: 16px 0 24px; }
+.pricing-features { list-style: none; margin-bottom: 32px; flex: 1; }
+.pricing-features li { padding: 8px 0; color: #94a3b8; display: flex; align-items: center; gap: 8px; }
+.pricing-features li::before { content: '✓'; color: #818cf8; font-weight: 700; }
+.pricing-card .btn { width: 100%; justify-content: center; }
+
+/* FAQ */
+.faq-list { max-width: 720px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid #334155; }
+.faq-question {
+  width: 100%; padding: 24px 0;
+  background: none; border: none; color: #e2e8f0;
+  font-size: 1.125rem; font-weight: 600;
+  text-align: left; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: inherit;
+}
+.faq-question::after { content: '+'; font-size: 1.5rem; color: #94a3b8; transition: transform 0.3s; }
+.faq-item.open .faq-question::after { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.faq-answer p { padding: 0 0 24px; color: #94a3b8; line-height: 1.7; }
+.faq-item.open .faq-answer { max-height: 500px; }
+
+/* CTA Section */
+.cta-section {
+  text-align: center;
+  padding: 96px 0;
+  position: relative;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, #6366f110 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Footer */
+.footer { padding: 64px 0 32px; border-top: 1px solid #334155; }
+.footer-grid { display: grid; grid-template-columns: 2fr repeat(auto-fit, minmax(140px, 1fr)); gap: 48px; margin-bottom: 48px; }
+.footer-brand { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; }
+.footer-tagline { color: #94a3b8; }
+.footer-col-title { font-weight: 700; margin-bottom: 16px; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.footer-col a { display: block; color: #94a3b8; padding: 6px 0; font-size: 0.9375rem; }
+.footer-col a:hover { color: #e2e8f0; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid #334155; }
+.footer-copyright { color: #94a3b8; font-size: 0.875rem; }
+.footer-social { display: flex; gap: 16px; }
+.footer-social a { color: #94a3b8; font-size: 0.875rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section { padding: 64px 0; }
+  .section-title { font-size: 2rem; }
+  .hero { padding: 80px 0 64px; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .features-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+  
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge fade-in">● End-to-End Paid Ads</div>
+      <h1 class="hero-title fade-in">Stop managing ads. Start scaling revenue.</h1>
+      <p class="hero-subtitle fade-in">Valid handles everything — attribution, media buying, creative, and optimization — so you can focus on building your business.</p>
+      <div class="hero-buttons fade-in">
+        <a href="https://valid.co/get-started" class="btn btn-primary">Get Started</a>
+        <a href="#testimonials" class="btn btn-secondary">See Case Studies</a>
+      </div>
+      
+    </div>
+  </section>
+  
+  <section class="logos fade-in">
+    <div class="container">
+      <div class="logos-title">Backed by top investors including</div>
+      <div class="logos-grid">
+        <span>Neo</span>
+        <span>Canaan Partners</span>
+      </div>
+    </div>
+  </section>
+  
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 class="section-title">An end-to-end approach</h2>
+        <p class="section-subtitle">From attribution through ad delivery, Valid fully takes paid ads off your plate.</p>
+      </div>
+      <div class="features-grid" style="grid-template-columns: repeat(3, 1fr)">
+        
+        <div class="feature-card fade-in">
+          <span class="feature-icon">📊</span>
+          <h3 class="feature-title">Attribution Made Easy</h3>
+          <p class="feature-desc">Our forward-deployed engineers ensure your metrics are set up and data is flowing properly. No more guessing which channels drive revenue.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">🎯</span>
+          <h3 class="feature-title">Media Buying on All Platforms</h3>
+          <p class="feature-desc">We relentlessly identify the best platforms for you. Maximum precision — no cut-off text, no funky aspect ratios, no wasted spend.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">🎨</span>
+          <h3 class="feature-title">Data-Driven Creative</h3>
+          <p class="feature-desc">Our design team produces captivating creative that only expert humans can. Supercharged by data — we capture what works and cut what doesn't.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">📈</span>
+          <h3 class="feature-title">Real-Time Performance</h3>
+          <p class="feature-desc">View performance any time with a custom dashboard tailored to your needs. No waiting for a weekly call to see what's working.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">🚀</span>
+          <h3 class="feature-title">Scale With New Channels</h3>
+          <p class="feature-desc">As soon as ads are live and converting, we start adding new channels, targeting, formats, and more so you can keep scaling.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">🔧</span>
+          <h3 class="feature-title">Forward-Deployed Engineers</h3>
+          <p class="feature-desc">Not just marketers — engineers embedded in your growth stack. Attribution, tracking, and data pipelines built right.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 class="section-title">What our clients say</h2>
+      </div>
+      <div class="testimonials-grid">
+        
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-quote">"Valid executes ad campaigns with the precision of a founding team and the analytical rigor of engineers."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"></div>
+            <div>
+              <div class="testimonial-name">Client</div>
+              <div class="testimonial-role">Growth Leader</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-quote">"We stopped worrying about our ad spend the day we handed it to Valid. Performance improved and we got our time back."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"></div>
+            <div>
+              <div class="testimonial-name">Founder</div>
+              <div class="testimonial-role">Series A Startup</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-quote">"The combination of engineering talent and marketing expertise is what sets Valid apart. They actually understand the data."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"></div>
+            <div>
+              <div class="testimonial-name">Head of Growth</div>
+              <div class="testimonial-role">E-commerce Brand</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 class="section-title">Built for growing companies</h2>
+        <p class="section-subtitle">Custom plans tailored to your scale and goals.</p>
+      </div>
+      <div class="pricing-grid">
+        
+        <div class="pricing-card fade-in">
+          <div class="pricing-name">Growth</div>
+          <div class="pricing-price">Custom</div>
+          <div class="pricing-desc">For startups ready to scale paid acquisition</div>
+          <ul class="pricing-features">
+            <li>Full attribution setup</li>
+            <li>2 ad platforms managed</li>
+            <li>Creative production</li>
+            <li>Weekly performance reports</li>
+            <li>Custom analytics dashboard</li>
+          </ul>
+          <a href="https://valid.co/get-started" class="btn btn-secondary">Talk to Us</a>
+        </div>
+        <div class="pricing-card fade-in highlighted">
+          <div class="pricing-name">Scale</div>
+          <div class="pricing-price">Custom</div>
+          <div class="pricing-desc">For companies spending $50K+/mo on ads</div>
+          <ul class="pricing-features">
+            <li>Everything in Growth</li>
+            <li>All platforms managed</li>
+            <li>Forward-deployed engineer</li>
+            <li>Daily optimization</li>
+            <li>Advanced attribution modeling</li>
+            <li>Creative testing framework</li>
+          </ul>
+          <a href="https://valid.co/get-started" class="btn btn-primary">Talk to Us</a>
+        </div>
+        <div class="pricing-card fade-in">
+          <div class="pricing-name">Enterprise</div>
+          <div class="pricing-price">Custom</div>
+          <div class="pricing-desc">For large-scale operations</div>
+          <ul class="pricing-features">
+            <li>Everything in Scale</li>
+            <li>Dedicated team</li>
+            <li>Custom integrations</li>
+            <li>Multi-brand support</li>
+            <li>Executive reporting</li>
+            <li>SLA guarantee</li>
+          </ul>
+          <a href="https://valid.co/get-started" class="btn btn-secondary">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2 class="section-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">How is Valid different from a typical ad agency?</button>
+          <div class="faq-answer"><p>We're built by engineers, not just marketers. Our forward-deployed engineers handle attribution and tracking infrastructure — the hard stuff agencies ignore. You get the precision of a technical team with the creative output of a top agency.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What platforms do you manage?</button>
+          <div class="faq-answer"><p>All major paid channels — Meta, Google, TikTok, LinkedIn, X, Pinterest, and more. We identify the best platforms for your business and expand as results come in.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">How quickly can we get started?</button>
+          <div class="faq-answer"><p>Most clients are live within 2 weeks. We start with attribution setup and data audit, then launch campaigns once tracking is solid.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Do you handle creative production?</button>
+          <div class="faq-answer"><p>Yes. Our design team produces all ad creative in-house, continuously optimized by performance data. No templated garbage — real creative built to convert.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What kind of companies do you work with?</button>
+          <div class="faq-answer"><p>Primarily venture-backed startups and growth-stage companies spending $10K-$500K+ per month on paid acquisition.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="section-title fade-in">Ready to stop managing ads?</h2>
+      <p class="section-subtitle fade-in" style="margin-bottom: 40px">Let Valid handle paid acquisition end-to-end while you focus on what matters — your product.</p>
+      <div class="fade-in"><a href="https://valid.co/get-started" class="btn btn-primary">Get Started</a></div>
+    </div>
+  </section>
+  
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Valid</div>
+          <div class="footer-tagline">Paid ads, fully handled.</div>
+        </div>
+        
+        <div class="footer-col">
+          <div class="footer-col-title">Company</div>
+          <a href="https://valid.co/about">About</a>
+          <a href="https://valid.co/case-studies">Case Studies</a>
+          <a href="https://valid.co/careers">Careers</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Services</div>
+          <a href="https://valid.co/attribution">Attribution</a>
+          <a href="https://valid.co/media-buying">Media Buying</a>
+          <a href="https://valid.co/creative">Creative</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Legal</div>
+          <a href="https://valid.co/privacy">Privacy</a>
+          <a href="https://valid.co/terms">Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copyright">© 2026 Valid. All rights reserved.</div>
+        
+        <div class="footer-social">
+          <a href="https://twitter.com/validco">Twitter</a>
+          <a href="https://linkedin.com/company/valid">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
